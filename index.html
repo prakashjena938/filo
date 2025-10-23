@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPN Seminar Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            background: #ffffff;
+            color: #2c3e50;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .slide.active {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px 50px;
+            border-bottom: 4px solid #f39c12;
+        }
+
+        .slide-header h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: -1px;
+        }
+
+        .slide-header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .slide-content {
+            padding: 50px 60px;
+            height: calc(100% - 180px);
+            overflow-y: auto;
+        }
+
+        .slide-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: #f8f9fa;
+            padding: 15px 50px;
+            border-top: 2px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            color: #1e3c72;
+            margin-bottom: 25px;
+            font-weight: 700;
+            border-bottom: 3px solid #f39c12;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin: 30px 0 15px 0;
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 1.3em;
+            color: #34495e;
+            margin: 20px 0 10px 0;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 1.15em;
+            line-height: 1.8;
+            color: #34495e;
+            margin: 12px 0;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #34495e;
+            margin: 10px 0;
+        }
+
+        .question-box {
+            background: #fff3cd;
+            border-left: 5px solid #f39c12;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .question-box h3 {
+            color: #d68910;
+            margin: 0 0 10px 0;
+            font-size: 1.4em;
+        }
+
+        .question-box p {
+            color: #856404;
+            margin: 0;
+            font-size: 1.15em;
+        }
+
+        .answer-box {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 20px 25px;
+            margin: 15px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .answer-box p {
+            color: #0c5460;
+            margin: 8px 0;
+            font-size: 1.1em;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 20px 25px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .info-box h4 {
+            color: #1565c0;
+            margin: 0 0 10px 0;
+        }
+
+        .info-box p, .info-box li {
+            color: #1565c0;
+            font-size: 1.05em;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px 25px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success-box p {
+            color: #155724;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .card h4 {
+            color: #1e3c72;
+            margin: 0 0 15px 0;
+            font-size: 1.3em;
+        }
+
+        .card p {
+            color: #495057;
+            font-size: 1.05em;
+            margin: 8px 0;
+        }
+
+        .diagram {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .flow-item {
+            background: white;
+            border: 2px solid #1e3c72;
+            border-radius: 8px;
+            padding: 20px;
+            min-width: 150px;
+            font-weight: 600;
+            color: #1e3c72;
+            flex: 1;
+            margin: 10px;
+        }
+
+        .flow-arrow {
+            font-size: 2em;
+            color: #f39c12;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #1e3c72;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -47px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #f39c12;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #1e3c72;
+        }
+
+        .timeline-item h4 {
+            margin: 0 0 10px 0;
+            color: #1e3c72;
+        }
+
+        .timeline-item p {
+            margin: 5px 0;
+            color: #495057;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: 2px solid #1e3c72;
+            border-radius: 5px;
+            cursor: pointer;
+            background: white;
+            color: #1e3c72;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background: #1e3c72;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .title-slide {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 60px;
+        }
+
+        .title-slide h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .title-slide h2 {
+            font-size: 2em;
+            color: #f39c12;
+            border: none;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .title-slide p {
+            font-size: 1.3em;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .highlight {
+            color: #f39c12;
+            font-weight: 600;
+        }
+
+        .code-box {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        .emphasis {
+            background: #fff3cd;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        .protocol-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .step-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .step-box h4 {
+            color: #1565c0;
+            margin: 0 0 10px 0;
+        }
+
+        .step-box p {
+            color: #1565c0;
+            margin: 5px 0;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .protocol-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .flow-diagram {
+                flex-direction: column;
+            }
+            
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <h1>🔒 Virtual Private Networks (VPN)</h1>
+            <h2>Privacy, Security & Freedom in the Digital Age</h2>
+            <p style="margin-top: 40px;">A Comprehensive Technical Seminar</p>
+            <p>Understanding How VPNs Protect Your Digital Identity</p>
+        </div>
+
+        <!-- Slide 2: Opening Question -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>The Digital Privacy Problem</h1>
+                <div class="subtitle">Understanding the risks we face online</div>
+            </div>
+            <div class="slide-content">
+                <div class="question-box">
+                    <h3>🤔 Critical Question:</h3>
+                    <p>"When you use public Wi-Fi (like in a café or library), are your credentials safe?"</p>
+                </div>
+
+                <div class="answer-box">
+                    <p><strong>The Reality:</strong> Public Wi-Fi networks are inherently insecure and vulnerable to attacks.</p>
+                </div>
+
+                <h3>Why Public Wi-Fi is Dangerous</h3>
+                <ul>
+                    <li><strong>Unencrypted Traffic:</strong> Data transmitted in plain text can be intercepted</li>
+                    <li><strong>Man-in-the-Middle Attacks:</strong> Hackers can position themselves between you and the connection point</li>
+                    <li><strong>Packet Sniffing:</strong> Tools like Wireshark can capture your passwords, emails, and sensitive data</li>
+                    <li><strong>Fake Hotspots:</strong> Attackers create rogue access points that mimic legitimate networks</li>
+                </ul>
+
+                <div class="info-box">
+                    <h4>Real-World Example:</h4>
+                    <p>You log into Gmail at a café. Without encryption, an attacker using Wireshark can capture your login credentials within seconds. With a VPN, your data is encrypted and unreadable.</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 2 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 3: History & Invention -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>History of VPN Technology</h1>
+                <div class="subtitle">From corporate necessity to consumer privacy tool</div>
+            </div>
+            <div class="slide-content">
+                <h2>Who Invented VPN?</h2>
+                
+                <div class="info-box">
+                    <h4>👨‍💻 The Pioneers:</h4>
+                    <p><strong>Gurdeep Singh-Pall</strong> - Microsoft employee who developed PPTP (Point-to-Point Tunneling Protocol) in 1996</p>
+                    <p><strong>Team Contribution:</strong> A group of Microsoft engineers worked on creating the first practical VPN implementation</p>
+                </div>
+
+                <h3>Why Was VPN Invented?</h3>
+                <ul>
+                    <li><strong>Remote Work Revolution:</strong> Companies needed secure ways for employees to access office networks from home</li>
+                    <li><strong>Cost Reduction:</strong> Eliminate expensive dedicated leased lines between offices</li>
+                    <li><strong>Security Concerns:</strong> Protecting sensitive corporate data over public internet infrastructure</li>
+                    <li><strong>Network Extension:</strong> Allowing branch offices to connect securely to headquarters</li>
+                </ul>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>1993 - Early Concepts</h4>
+                        <p>Columbia University and AT&T Bell Labs develop Software IP encryption protocol (swIPe)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>1996 - PPTP Created</h4>
+                        <p>Microsoft develops Point-to-Point Tunneling Protocol - the first widely adopted VPN protocol</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>1999 - IPsec Standardized</h4>
+                        <p>IPsec becomes the industry standard for VPN security</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>2001 - OpenVPN Launched</h4>
+                        <p>James Yonan creates OpenVPN, an open-source VPN solution</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>2016 - WireGuard Introduced</h4>
+                        <p>Jason A. Donenfeld develops WireGuard - modern, fast, and secure protocol</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 3 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 4: First Types of VPN -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>First VPN Protocols & Types</h1>
+                <div class="subtitle">Evolution of VPN technology</div>
+            </div>
+            <div class="slide-content">
+                <h2>The Original VPN Protocols</h2>
+
+                <div class="card" style="margin: 20px 0;">
+                    <h4>1. PPTP (Point-to-Point Tunneling Protocol) - 1996</h4>
+                    <p><strong>Developer:</strong> Microsoft</p>
+                    <p><strong>Purpose:</strong> First widely used VPN protocol for dial-up networking</p>
+                    <p><strong>Characteristics:</strong></p>
+                    <ul>
+                        <li>Fast but less secure by modern standards</li>
+                        <li>Easy to set up and configure</li>
+                        <li>Operated on TCP port 1723</li>
+                        <li>Used MPPE (Microsoft Point-to-Point Encryption)</li>
+                    </ul>
+                    <p><strong>Legacy:</strong> Now considered obsolete due to security vulnerabilities</p>
+                </div>
+
+                <div class="card" style="margin: 20px 0;">
+                    <h4>2. L2TP (Layer 2 Tunneling Protocol) - 1999</h4>
+                    <p><strong>Developers:</strong> Cisco and Microsoft collaboration</p>
+                    <p><strong>Purpose:</strong> Improved security over PPTP</p>
+                    <p><strong>Characteristics:</strong></p>
+                    <ul>
+                        <li>Combined best features of PPTP and L2F (Cisco's protocol)</li>
+                        <li>Often paired with IPsec for encryption (L2TP/IPsec)</li>
+                        <li>More secure but slower than PPTP</li>
+                        <li>Still widely supported today</li>
+                    </ul>
+                </div>
+
+                <h3>Early Use Cases (1990s-2000s)</h3>
+                <ul>
+                    <li><strong>Corporate Remote Access:</strong> Employees dialing into company networks from home using modems</li>
+                    <li><strong>Branch Office Connectivity:</strong> Connecting regional offices to corporate headquarters</li>
+                    <li><strong>Secure File Sharing:</strong> Accessing shared drives and resources securely</li>
+                    <li><strong>Remote Administration:</strong> IT staff managing servers from off-site locations</li>
+                </ul>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 4 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 5: What is VPN -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>What is a VPN?</h1>
+                <div class="subtitle">Core concepts and functionality</div>
+            </div>
+            <div class="slide-content">
+                <h2>Definition</h2>
+                <div class="info-box">
+                    <p><strong>Virtual Private Network (VPN):</strong> A secure, encrypted tunnel that connects your device to a remote server over the public internet, protecting your data and masking your identity.</p>
+                </div>
+
+                <h3>Two Core Functions</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>🔐 Data Encryption</h4>
+                        <p><strong>What it does:</strong> Scrambles your data into unreadable code</p>
+                        <p><strong>How it helps:</strong> Even if intercepted, your data remains secure</p>
+                        <p><strong>Standard:</strong> AES-256 bit encryption (military-grade)</p>
+                        <p><strong>Analogy:</strong> Like sending a letter in a locked safe instead of a transparent envelope</p>
+                    </div>
+                    <div class="card">
+                        <h4>🎭 IP Address Masking</h4>
+                        <p><strong>What it does:</strong> Hides your real IP address</p>
+                        <p><strong>How it helps:</strong> Websites see the VPN server's IP, not yours</p>
+                        <p><strong>Benefit:</strong> Anonymity and location privacy</p>
+                        <p><strong>Analogy:</strong> Like using a P.O. Box instead of your home address</p>
+                    </div>
+                </div>
+
+                <h3>Simple Example</h3>
+                <div class="diagram">
+                    <div class="flow-diagram">
+                        <div class="flow-item">🇮🇳 You<br>(India)</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-item">🔒 VPN Server<br>(Canada)</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-item">🌐 Netflix<br>(Sees Canada IP)</div>
+                    </div>
+                    <p style="margin-top: 20px; color: #2c3e50;"><strong>Result:</strong> Netflix thinks you're in Canada and shows Canadian content library</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 5 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 6: How VPN Works - Deep Dive Part 1 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>How VPN Works - Deep Technical Dive</h1>
+                <div class="subtitle">Understanding the tunneling mechanism</div>
+            </div>
+            <div class="slide-content">
+                <h2>Step 1: Tunneling Mechanism</h2>
+                <div class="info-box">
+                    <p><strong>Tunneling:</strong> The process of encapsulating data packets within other packets to create a secure "tunnel" through an unsecured network.</p>
+                </div>
+
+                <h3>What Happens Without VPN?</h3>
+                <div class="step-box">
+                    <h4>Normal Internet Connection:</h4>
+                    <p>1. Your device sends data packets directly to the destination</p>
+                    <p>2. ISP can see everything: websites visited, data transmitted, protocols used</p>
+                    <p>3. Destination sees your real IP address and location</p>
+                    <p>4. Data can be intercepted at any point in the network</p>
+                </div>
+
+                <h3>VPN Changes the Logical Path</h3>
+                <div class="step-box">
+                    <h4>With VPN Connection:</h4>
+                    <p>1. Your device encrypts all data before sending</p>
+                    <p>2. Encrypted data is wrapped in a new packet with VPN server's address</p>
+                    <p>3. ISP only sees encrypted traffic going to VPN server (not the actual destination)</p>
+                    <p>4. VPN server decrypts and forwards your request to the actual destination</p>
+                    <p>5. Destination sees VPN server's IP, not yours</p>
+                </div>
+
+                <h3>Encapsulation Process</h3>
+                <div class="diagram">
+                    <p style="color: #2c3e50; margin-bottom: 20px;"><strong>Original Packet Structure:</strong></p>
+                    <div style="background: white; padding: 15px; border: 2px solid #dee2e6; border-radius: 5px; margin: 10px 0;">
+                        <p style="margin: 5px 0;"><span class="emphasis">Header:</span> Source IP, Destination IP, Protocol</p>
+                        <p style="margin: 5px 0;"><span class="emphasis">Payload:</span> Your actual data (e.g., "Hello website!")</p>
+                    </div>
+                    
+                    <p style="color: #2c3e50; margin: 20px 0;"><strong>After VPN Encapsulation:</strong></p>
+                    <div style="background: #e7f3ff; padding: 15px; border: 2px solid #2196F3; border-radius: 5px;">
+                        <p style="margin: 5px 0;"><span class="emphasis">Outer Header:</span> Your IP → VPN Server IP</p>
+                        <p style="margin: 5px 0;"><span class="emphasis">VPN Header:</span> Protocol info, encryption data</p>
+                        <p style="margin: 5px 0;"><span class="emphasis">Encrypted Payload:</span> [Original Header + Data] → "x7#!mQ9@pL2$"</p>
+                    </div>
+                </div>
+
+                <div class="success-box">
+                    <p><strong>Key Insight:</strong> The physical path doesn't change (data still travels through your ISP), but the logical path is completely different. Your ISP becomes blind to your actual online activities.</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 6 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 7: How VPN Works - Deep Dive Part 2 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>How VPN Works - Encryption & Protocols</h1>
+                <div class="subtitle">The security layer explained</div>
+            </div>
+            <div class="slide-content">
+                <h2>Step 2: Encryption Process</h2>
+                
+                <h3>AES-256 Encryption Standard</h3>
+                <div class="info-box">
+                    <h4>Advanced Encryption Standard (AES):</h4>
+                    <p><strong>256-bit key length:</strong> 2^256 possible combinations = 1.1 × 10^77 possibilities</p>
+                    <p><strong>Security Level:</strong> Military and government grade - used by NSA for Top Secret data</p>
+                    <p><strong>Breaking Time:</strong> With current technology, it would take billions of years to crack</p>
+                </div>
+
+                <h3>Visual Example of Encryption</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>❌ Without VPN Encryption</h4>
+                        <div class="code-box">
+                            User: john@email.com<br>
+                            Pass: MyPassword123<br>
+                            Card: 4532-1234-5678-9010
+                        </div>
+                        <p style="color: #dc3545; font-weight: 600; margin-top: 10px;">⚠️ Readable by anyone intercepting</p>
+                    </div>
+                    <div class="card">
+                        <h4>✅ With VPN Encryption</h4>
+                        <div class="code-box">
+                            U5m9: x7#aQ!mL@3pW<br>
+                            P1@s: 9$fG#2nH!8kM<br>
+                            C8rd: 4#pL$7qR@2nT!
+                        </div>
+                        <p style="color: #28a745; font-weight: 600; margin-top: 10px;">✓ Completely unreadable gibberish</p>
+                    </div>
+                </div>
+
+                <h3>Encryption Handshake Process</h3>
+                <div class="step-box">
+                    <h4>1. Initial Connection (Authentication)</h4>
+                    <p>Client and VPN server exchange certificates and verify identities</p>
+                </div>
+                <div class="step-box">
+                    <h4>2. Key Exchange</h4>
+                    <p>Both parties agree on encryption keys using protocols like Diffie-Hellman</p>
+                </div>
+                <div class="step-box">
+                    <h4>3. Secure Tunnel Established</h4>
+                    <p>All data is now encrypted using the agreed-upon keys</p>
+                </div>
+                <div class="step-box">
+                    <h4>4. Continuous Re-keying</h4>
+                    <p>Keys are periodically refreshed for enhanced security (Perfect Forward Secrecy)</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 7 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 8: VPN Protocols -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>VPN Protocols Comparison</h1>
+                <div class="subtitle">Choosing the right protocol for your needs</div>
+            </div>
+            <div class="slide-content">
+                <h2>Modern VPN Protocols</h2>
+
+                <div class="protocol-grid">
+                    <div class="card">
+                        <h4>OpenVPN</h4>
+                        <p><strong>Type:</strong> Open-source</p>
+                        <p><strong>Speed:</strong> Moderate</p>
+                        <p><strong>Security:</strong> Excellent</p>
+                        <p><strong>Ports:</strong> TCP 443, UDP 1194</p>
+                        <p><strong>Best For:</strong> Maximum security & customization</p>
+                        <p><strong>Used By:</strong> ProtonVPN, Private Internet Access</p>
+                    </div>
+                    <div class="card">
+                        <h4>IKEv2/IPsec</h4>
+                        <p><strong>Type:</strong> Proprietary (Microsoft/Cisco)</p>
+                        <p><strong>Speed:</strong> Fast</p>
+                        <p><strong>Security:</strong> Very Good</p>
+                        <p><strong>Ports:</strong> UDP 500, 4500</p>
+                        <p><strong>Best For:</strong> Mobile devices, auto-reconnect</p>
+                        <p><strong>Used By:</strong> iPhone VPNs, Windows native</p>
+                    </div>
+                    <div class="card">
+                        <h4>WireGuard</h4>
+                        <p><strong>Type:</strong> Open-source</p>
+                        <p><strong>Speed:</strong> Extremely Fast</p>
+                        <p><strong>Security:</strong> Excellent</p>
+                        <p><strong>Ports:</strong> UDP (configurable)</p>
+                        <p><strong>Best For:</strong> Speed + Security balance</p>
+                        <p><strong>Used By:</strong> NordVPN, Mullvad, Surfshark</p>
+                    </div>
+                </div>
+
+                <h3>Protocol Comparison Table</h3>
+                <div class="info-box">
+                    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                        <tr style="background: #1e3c72; color: white;">
+                            <th style="padding: 12px; border: 1px solid #ddd; text-align: left;">Feature</th>
+                            <th style="padding: 12px; border: 1px solid #ddd;">OpenVPN</th>
+                            <th style="padding: 12px; border: 1px solid #ddd;">IKEv2/IPsec</th>
+                            <th style="padding: 12px; border: 1px solid #ddd;">WireGuard</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd; font-weight: 600;">Speed</td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">⭐⭐⭐</td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">⭐⭐⭐⭐</td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">⭐⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 10px; border: 1px solid #ddd; font-weight: 600;">Security</td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">⭐⭐⭐⭐⭐</td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">⭐⭐⭐⭐</td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">⭐⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd; font-weight: 600;">Code Lines</td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">~70,000</td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">~400,000</td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">~4,000</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="success-box">
+                    <p><strong>Recommendation:</strong> WireGuard is the modern choice - faster than OpenVPN, more secure than IKEv2, and easier to audit due to minimal code base.</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 8 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 9: Complete Journey -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>Complete VPN Journey</h1>
+                <div class="subtitle">Step-by-step data flow from user to destination</div>
+            </div>
+            <div class="slide-content">
+                <h2>The Complete Process: Requesting a Website</h2>
+
+                <div class="step-box">
+                    <h4>Step 1: User Initiates Request</h4>
+                    <p><strong>Action:</strong> You type "www.example.com" in your browser</p>
+                    <p><strong>What Happens:</strong> Your device prepares an HTTP/HTTPS request packet</p>
+                    <p><strong>Data Created:</strong> Source IP (yours), Destination IP (example.com), Request type (GET)</p>
+                </div>
+
+                <div class="step-box">
+                    <h4>Step 2: VPN Client Encrypts</h4>
+                    <p><strong>Action:</strong> VPN software intercepts the request before it leaves your device</p>
+                    <p><strong>What Happens:</strong> Entire packet is encrypted using AES-256</p>
+                    <p><strong>Result:</strong> Data becomes unreadable: "GET /index.html" → "x7#Q!mL@3pW9$f"</p>
+                </div>
+
+                <div class="step-box">
+                    <h4>Step 3: Encapsulation & Transmission</h4>
+                    <p><strong>Action:</strong> Encrypted data is wrapped in a new packet</p>
+                    <p><strong>New Headers:</strong> Source = Your IP, Destination = VPN Server IP</p>
+                    <p><strong>Route:</strong> Travels through your ISP to VPN server</p>
+                    <p><strong>ISP Sees:</strong> Only that you're connected to VPN server (encrypted data)</p>
+                </div>
+
+                <div class="step-box">
+                    <h4>Step 4: VPN Server Receives & Decrypts</h4>
+                    <p><strong>Action:</strong> VPN server receives encrypted packet</p>
+                    <p><strong>What Happens:</strong> Server decrypts using shared encryption key</p>
+                    <p><strong>Server Now Knows:</strong> You want to access example.com</p>
+                    <p><strong>IP Masking:</strong> Server strips your real IP, uses its own</p>
+                </div>
+
+                <div class="step-box">
+                    <h4>Step 5: Server Forwards Request</h4>
+                    <p><strong>Action:</strong> VPN server sends request to example.com</p>
+                    <p><strong>Headers:</strong> Source = VPN Server IP, Destination = example.com</p>
+                    <p><strong>What example.com Sees:</strong> Request from VPN server location (e.g., Canada), NOT your real location (e.g., India)</p>
+                </div>
+
+                <div class="step-box">
+                    <h4>Step 6: Response Journey Back</h4>
+                    <p><strong>Action:</strong> example.com sends webpage data to VPN server</p>
+                    <p><strong>What Happens:</strong> VPN server encrypts the response</p>
+                    <p><strong>Route:</strong> Encrypted response travels back through internet to you</p>
+                    <p><strong>Your Device:</strong> VPN client decrypts and displays the webpage</p>
+                </div>
+
+                <div class="diagram">
+                    <h3>Visual Journey</h3>
+                    <div class="flow-diagram">
+                        <div class="flow-item">You<br>🖥️</div>
+                        <div class="flow-arrow">🔒→</div>
+                        <div class="flow-item">ISP<br>🌐</div>
+                        <div class="flow-arrow">🔒→</div>
+                        <div class="flow-item">VPN<br>🛡️</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-item">Website<br>🌍</div>
+                    </div>
+                    <p style="margin-top: 15px; color: #2c3e50;">🔒 = Encrypted | → = Unencrypted</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 9 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 10: Benefits -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>Core Benefits of Using VPN</h1>
+                <div class="subtitle">Why you need a VPN in 2025</div>
+            </div>
+            <div class="slide-content">
+                <h2>1. Privacy & Anonymity</h2>
+                <div class="info-box">
+                    <p><strong>What it protects:</strong> Your real IP address, physical location, browsing history</p>
+                    <p><strong>How it works:</strong> Websites and trackers see VPN server's IP (e.g., 198.51.100.5) instead of your real IP (e.g., 203.0.113.12)</p>
+                </div>
+
+                <h2>2. Security on Public Networks</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>❌ Without VPN</h4>
+                        <p>• Banking at airport Wi-Fi = High risk</p>
+                        <p>• Passwords transmitted in plain text</p>
+                        <p>• Vulnerable to MITM attacks</p>
+                        <p>• Session hijacking possible</p>
+                    </div>
+                    <div class="card">
+                        <h4>✅ With VPN</h4>
+                        <p>• All traffic encrypted end-to-end</p>
+                        <p>• Safe to use public Wi-Fi</p>
+                        <p>• Protected from eavesdropping</p>
+                        <p>• Secure banking and shopping</p>
+                    </div>
+                </div>
+
+                <h2>3. Bypassing Geo-restrictions</h2>
+                <div class="example-box">
+                    <h4>Real Example:</h4>
+                    <p>Netflix India library has ~5,500 titles</p>
+                    <p>Netflix US library has ~7,000+ titles</p>
+                    <p><strong>Solution:</strong> Connect to US VPN server → Access full US library</p>
+                </div>
+
+                <h2>4. Preventing ISP Throttling</h2>
+                <ul>
+                    <li>ISPs can't see what you're doing when using VPN</li>
+                    <li>Can't throttle specific services (streaming, torrenting)</li>
+                    <li>Maintains consistent internet speeds across all activities</li>
+                </ul>
+
+                <h2>5. Bypassing Censorship</h2>
+                <div class="info-box">
+                    <p><strong>Use Cases:</strong> Accessing blocked social media, news websites, and services in restrictive countries</p>
+                    <p><strong>How:</strong> VPN tunnels through censorship firewalls by encrypting traffic</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 10 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 11: Advanced Features -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>Advanced VPN Features</h1>
+                <div class="subtitle">Security features you should know</div>
+            </div>
+            <div class="slide-content">
+                <h2>Kill Switch Technology</h2>
+                <div class="info-box">
+                    <h4>What is it?</h4>
+                    <p>An automatic safety feature that blocks all internet traffic if VPN connection drops unexpectedly</p>
+                </div>
+
+                <h3>Why Kill Switch Matters</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>⚠️ Without Kill Switch</h4>
+                        <p><strong>Scenario:</strong> VPN disconnects</p>
+                        <p><strong>Result:</strong></p>
+                        <ul>
+                            <li>Your real IP exposed</li>
+                            <li>Traffic becomes unencrypted</li>
+                            <li>Location revealed</li>
+                            <li>ISP can see activity</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>✅ With Kill Switch</h4>
+                        <p><strong>Scenario:</strong> VPN disconnects</p>
+                        <p><strong>Result:</strong></p>
+                        <ul>
+                            <li>Internet blocked immediately</li>
+                            <li>No data leaks</li>
+                            <li>Automatically reconnects</li>
+                            <li>Privacy maintained</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>Other Advanced Features</h2>
+                <div class="card" style="margin: 15px 0;">
+                    <h4>🔄 Split Tunneling</h4>
+                    <p><strong>Function:</strong> Choose which apps use VPN and which use regular connection</p>
+                    <p><strong>Example:</strong> Banking app through VPN, local streaming service without VPN</p>
+                </div>
+
+                <div class="card" style="margin: 15px 0;">
+                    <h4>🚫 DNS Leak Protection</h4>
+                    <p><strong>Function:</strong> Prevents DNS requests from bypassing VPN tunnel</p>
+                    <p><strong>Why Important:</strong> DNS leaks can reveal browsing history even with VPN active</p>
+                </div>
+
+                <div class="card" style="margin: 15px 0;">
+                    <h4>🔐 Perfect Forward Secrecy (PFS)</h4>
+                    <p><strong>Function:</strong> Generates new encryption keys for each session</p>
+                    <p><strong>Benefit:</strong> Even if one key is compromised, past sessions remain secure</p>
+                </div>
+
+                <div class="card" style="margin: 15px 0;">
+                    <h4>🛡️ Multi-Hop / Double VPN</h4>
+                    <p><strong>Function:</strong> Routes traffic through two VPN servers</p>
+                    <p><strong>Security:</strong> Extra layer of encryption and anonymity</p>
+                    <p><strong>Tradeoff:</strong> Slower speeds due to double encryption</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 11 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 12: Types of VPN -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>Types of VPN Services</h1>
+                <div class="subtitle">Understanding different VPN architectures</div>
+            </div>
+            <div class="slide-content">
+                <h2>1. Remote-Access VPN</h2>
+                <div class="info-box">
+                    <h4>Definition:</h4>
+                    <p>Single-user connection from individual device to VPN server</p>
+                    <p><strong>Most Common Type:</strong> Consumer VPN services</p>
+                </div>
+                <div class="example-box">
+                    <h4>Examples:</h4>
+                    <p>• <strong>ExpressVPN:</strong> 3,000+ servers in 94 countries, fast speeds</p>
+                    <p>• <strong>NordVPN:</strong> 5,400+ servers, excellent security features</p>
+                    <p>• <strong>ProtonVPN:</strong> Swiss-based, strict no-logs, free tier available</p>
+                    <p>• <strong>Mullvad:</strong> Anonymous accounts, pay with cash, privacy-focused</p>
+                </div>
+
+                <h2>2. Site-to-Site VPN</h2>
+                <div class="info-box">
+                    <h4>Definition:</h4>
+                    <p>Connects entire networks together securely over the internet</p>
+                    <p><strong>Use Case:</strong> Corporate environments connecting multiple office locations</p>
+                </div>
+                <div class="example-box">
+                    <h4>Real-World Example:</h4>
+                    <p><strong>Scenario:</strong> Company with offices in Delhi (HQ) and Mumbai (Branch)</p>
+                    <p><strong>Setup:</strong> VPN router in each office creates permanent secure tunnel</p>
+                    <p><strong>Result:</strong> Employees in Mumbai can access Delhi servers as if on same local network</p>
+                    <p><strong>Benefits:</strong> Shared resources, centralized management, secure communication</p>
+                </div>
+
+                <h2>3. Self-Hosted VPN</h2>
+                <div class="info-box">
+                    <h4>Definition:</h4>
+                    <p>Run your own VPN server instead of using commercial service</p>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>✅ Advantages</h4>
+                        <ul>
+                            <li>Complete control over data</li>
+                            <li>No third-party trust needed</li>
+                            <li>Customizable configuration</li>
+                            <li>One-time setup cost</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>❌ Disadvantages</h4>
+                        <ul>
+                            <li>Technical knowledge required</li>
+                            <li>Limited to one server location</li>
+                            <li>You're responsible for security</li>
+                            <li>No IP diversity</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="example-box">
+                    <h4>Popular Self-Hosted Options:</h4>
+                    <p>• <strong>WireGuard on Raspberry Pi:</strong> Low cost (~₹3000), low power</p>
+                    <p>• <strong>OpenVPN on Cloud Server:</strong> AWS, DigitalOcean, Linode</p>
+                    <p>• <strong>Algo VPN:</strong> Automated setup scripts for cloud deployment</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 12 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 13: Q&A Part 1 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>Common Questions & Answers</h1>
+                <div class="subtitle">Everything you wanted to know about VPNs</div>
+            </div>
+            <div class="slide-content">
+                <div class="question-box">
+                    <h3>❓ Question 1: Does VPN slow down my internet?</h3>
+                </div>
+                <div class="answer-box">
+                    <p><strong>Answer:</strong> Yes, slightly, but modern VPNs minimize the impact.</p>
+                    <p><strong>Factors affecting speed:</strong></p>
+                    <ul>
+                        <li>Encryption/decryption overhead (adds 5-10% latency)</li>
+                        <li>Distance to VPN server (closer = faster)</li>
+                        <li>Server load (overcrowded servers are slower)</li>
+                        <li>Your base internet speed</li>
+                    </ul>
+                    <p><strong>Protocol Impact:</strong></p>
+                    <p>• WireGuard: Minimal slowdown (best choice)</p>
+                    <p>• IKEv2: Slight slowdown</p>
+                    <p>• OpenVPN: Moderate slowdown</p>
+                </div>
+
+                <div class="question-box">
+                    <h3>❓ Question 2: Is using a VPN legal?</h3>
+                </div>
+                <div class="answer-box">
+                    <p><strong>Answer:</strong> Yes, VPNs are legal in most countries, including India.</p>
+                    <p><strong>Legal in:</strong> India, USA, UK, Canada, EU countries, Australia, most democratic nations</p>
+                    <p><strong>Restricted/Banned in:</strong> China (requires government approval), Russia (only approved VPNs), UAE, Iran, North Korea</p>
+                    <p><strong>Important Note:</strong> Using VPN for illegal activities is still illegal. VPN doesn't provide immunity from law.</p>
+                </div>
+
+                <div class="question-box">
+                    <h3>❓ Question 3: Free VPN vs Paid VPN - What's the difference?</h3>
+                </div>
+                <div class="answer-box">
+                    <p><strong>Answer:</strong> Free VPNs often compromise privacy and security.</p>
+                    <div class="grid-2" style="margin-top: 15px;">
+                        <div>
+                            <h4 style="color: #dc3545; margin-bottom: 10px;">❌ Free VPNs</h4>
+                            <ul style="color: #495057;">
+                                <li>Log and sell your data</li>
+                                <li>Inject ads and tracking</li>
+                                <li>Slow speeds, limited bandwidth</li>
+                                <li>Few server locations</li>
+                                <li>Weak encryption</li>
+                                <li>May contain malware</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: #28a745; margin-bottom: 10px;">✅ Paid VPNs</h4>
+                            <ul style="color: #495057;">
+                                <li>Strict no-logs policy</li>
+                                <li>No ads or tracking</li>
+                                <li>Fast, unlimited bandwidth</li>
+                                <li>Global server network</li>
+                                <li>Strong AES-256 encryption</li>
+                                <li>Customer support</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Remember:</strong> "If the product is free, YOU are the product"</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 13 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 14: Choosing a VPN -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>How to Choose the Right VPN</h1>
+                <div class="subtitle">Key factors to consider</div>
+            </div>
+            <div class="slide-content">
+                <h2>Essential Criteria</h2>
+
+                <div class="card" style="margin: 15px 0;">
+                    <h4>1. 🔒 No-Logs Policy</h4>
+                    <p><strong>What to look for:</strong> VPN should NOT store any of your activity data</p>
+                    <p><strong>Verify:</strong> Check if they've been audited by independent security firms</p>
+                    <p><strong>Best Example:</strong> Mullvad (Sweden) - independently audited, proven no-logs</p>
+                </div>
+
+                <div class="card" style="margin: 15px 0;">
+                    <h4>2. 🚀 Fast Modern Protocols</h4>
+                    <p><strong>Must have:</strong> WireGuard or OpenVPN support</p>
+                    <p><strong>Avoid:</strong> VPNs only offering PPTP or L2TP</p>
+                    <p><strong>Why:</strong> Modern protocols = better speed + security</p>
+                </div>
+
+                <div class="card" style="margin: 15px 0;">
+                    <h4>3. 🌍 Server Locations</h4>
+                    <p><strong>Consider:</strong> More servers = better speeds and geo-unblocking options</p>
+                    <p><strong>Minimum:</strong> Servers in regions you need (US, UK, EU, Asia)</p>
+                </div>
+
+                <div class="card" style="margin: 15px 0;">
+                    <h4>4. ⚖️ Jurisdiction</h4>
+                    <p><strong>Prefer:</strong> Countries with strong privacy laws (Switzerland, Iceland, Panama)</p>
+                    <p><strong>Avoid:</strong> 5/9/14 Eyes countries if maximum privacy is priority</p>
+                    <p><strong>Examples:</strong></p>
+                    <p>• Good: Mullvad (Sweden), ProtonVPN (Switzerland)</p>
+                    <p>• Acceptable: ExpressVPN (British Virgin Islands)</p>
+                </div>
+
+                <div class="card" style="margin: 15px 0;">
+                    <h4>5. 💰 Pricing & Payment Options</h4>
+                    <p><strong>Typical Range:</strong> $3-12/month (longer subscriptions = cheaper)</p>
+                    <p><strong>Privacy-Focused:</strong> Mullvad accepts cash and crypto (₹450/month, no discounts)</p>
+                    <p><strong>Money-Back Guarantee:</strong> Look for 30-day refund policy to test</p>
+                </div>
+
+                <h2>Red Flags to Avoid</h2>
+                <ul>
+                    <li>❌ Claims of "100% anonymity" or "military-grade" in marketing (vague terms)</li>
+                    <li>❌ Based in countries with mandatory data retention laws</li>
+                    <li>❌ No clear privacy policy or ToS</li>
+                    <li>❌ Poor reviews or history of data breaches</li>
+                    <li>❌ Requires too much personal information for signup</li>
+                </ul>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 14 of 15</span>
+            </div>
+        </div>
+
+        <!-- Slide 15: Conclusion -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>Summary & Key Takeaways</h1>
+                <div class="subtitle">Essential points to remember</div>
+            </div>
+            <div class="slide-content">
+                <h2>What We Learned</h2>
+
+                <div class="info-box">
+                    <h4>🔐 Core Technology</h4>
+                    <ul>
+                        <li>VPN creates encrypted tunnel between you and VPN server</li>
+                        <li>Uses AES-256 encryption (military-grade security)</li>
+                        <li>Masks your real IP address for anonymity</li>
+                        <li>Modern protocols like WireGuard offer best speed + security balance</li>
+                    </ul>
+                </div>
+
+                <div class="success-box">
+                    <h4>✅ Key Benefits</h4>
+                    <ul>
+                        <li><strong>Privacy:</strong> Hide your online activities from ISP, government, hackers</li>
+                        <li><strong>Security:</strong> Safe to use public Wi-Fi for banking and shopping</li>
+                        <li><strong>Freedom:</strong> Bypass geo-restrictions and censorship</li>
+                        <li><strong>Anti-Throttling:</strong> Prevent ISP from slowing specific services</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h4>📊 Historical Context</h4>
+                    <ul>
+                        <li>Invented by Gurdeep Singh-Pall at Microsoft (1996)</li>
+                        <li>Originally for corporate remote access</li>
+                        <li>Evolved from PPTP → OpenVPN → WireGuard</li>
+                        <li>Now essential for consumer privacy</li>
+                    </ul>
+                </div>
+
+                <div class="question-box">
+                    <h3>⚖️ Ethics & Responsibility</h3>
+                    <p><strong>Use VPN for:</strong> Privacy protection, security, accessing legitimate content</p>
+                    <p><strong>NOT for:</strong> Illegal activities, hacking, copyright infringement, or evading law enforcement</p>
+                    <p><strong>Remember:</strong> VPN provides privacy, not immunity from consequences</p>
+                </div>
+
+                <h2>Recommendations</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>🏆 Best Overall</h4>
+                        <p><strong>NordVPN / ExpressVPN</strong></p>
+                        <p>Fast, reliable, user-friendly</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔒 Most Private</h4>
+                        <p><strong>Mullvad</strong></p>
+                        <p>Anonymous, audited, accepts cash</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border-radius: 10px; color: white;">
+                    <h2 style="color: #f39c12; border: none; margin-bottom: 20px;">🔒 Stay Safe. Stay Private. Stay Secure. 🔒</h2>
+                    <p style="font-size: 1.3em; color: white; margin: 15px 0;">Thank You!</p>
+                    <p style="font-size: 1.2em; color: rgba(255,255,255,0.9);">Questions & Discussion</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>VPN Seminar 2025</span>
+                <span>Slide 15 of 15</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="prevSlide()">← Previous</button>
+        <button class="btn" onclick="nextSlide()">Next →</button>
+        <button class="btn" onclick="goToSlide(0)">Start</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            updateFooters();
+        }
+
+        function updateFooters() {
+            const footers = document.querySelectorAll('.slide-footer span:last-child');
+            footers.forEach((footer, index) => {
+                footer.textContent = `Slide ${index + 1} of ${totalSlides}`;
+            });
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function goToSlide(n) {
+            showSlide(n);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                goToSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                goToSlide(totalSlides - 1);
+            }
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const xDiff = touchStartX - touchEndX;
+            const yDiff = Math.abs(touchStartY - touchEndY);
+            
+            // Only trigger if horizontal swipe is more significant than vertical
+            if (yDiff < 100) {
+                if (xDiff > swipeThreshold) {
+                    nextSlide(); // Swipe left
+                } else if (xDiff < -swipeThreshold) {
+                    prevSlide(); // Swipe right
+                }
+            }
+        }
+
+        // Initialize
+        updateFooters();
+
+        // Prevent accidental navigation away
+        window.addEventListener('beforeunload', (e) => {
+            if (currentSlide > 0 && currentSlide < totalSlides - 1) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>
